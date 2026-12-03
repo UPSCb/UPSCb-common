@@ -12,7 +12,8 @@ export USAGETXT=\
 "
 
 # common function
-source ${SLURM_SUBMIT_DIR:-$(pwd)}/../UPSCb-common/src/bash/functions.sh
+# shellcheck disable=SC1091
+source "${SLURM_SUBMIT_DIR:-$(pwd)}/../UPSCb-common/src/bash/functions.sh"
 
 # options
 while getopts h option
@@ -22,18 +23,18 @@ do
       ?) usage;;
   esac
 done
-shift `expr $OPTIND - 1`
+shift $(( OPTIND - 1))
 
 # check the arguments
 if [ "$#" != 2 ]; then
   abort "This function expects 2 arguments"
 fi
 
-if [ ! -f $1 ]; then
+if [ ! -f "${1}" ]; then
   abort "This function expects a fasta file as first argument"
 fi
 
-if [ ! -f $2 ]; then
+if [ ! -f "${2}" ]; then
   abort "This function expects a bam file"
 fi
 
@@ -45,14 +46,14 @@ in=$2
 fasta=$1
 out=${in/.bam/.cram}
 
-samtools view -C -T $fasta -o $out $in
+samtools view -C -T "${fasta}" -o "${out}" "${in}"
 
-samtools index $out
+samtools index "${out}"
 
-if [ -f $out ]; then
-    rm $in
+if [ -f "${out}" ]; then
+    rm "${in}"
 fi
 
-if [ -f $in.bai ]; then
-    rm $in.bai
+if [ -f "${in}.bai" ]; then
+    rm "${in}.bai"
 fi
