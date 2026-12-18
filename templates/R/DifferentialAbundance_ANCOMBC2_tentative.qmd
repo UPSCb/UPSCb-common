@@ -369,7 +369,7 @@ ancombc_res = run_ancombc2(phylodata = phyloseq_data,
                     mdfdr_control = list(fwer_ctrl_method = "hochberg", B = 100), 
                     trend_control = NULL)
 
-})
+}, .options = furrr_options(seed = 42))
 )
 
 saveRDS(results, file = here("data/ancombc2/all_results.rds"))
