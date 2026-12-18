@@ -124,7 +124,7 @@ For example, as a default we set "TIME*TREATMENT" as fix_formula and TREATMENT a
 Note that for the purposes of our template the group variable is only used to detect structural zeroes. Basically, this means that if a taxon has mostly zeroes and occasional very low values throughout one group, that taxon will be considered to be absent in that group and it will result differentially abundant between the considred group and all others. 
 
 ```{r}
-set.seed(123)
+set.seed(42)
 
 # Define the taxon levels
 taxon_levels <- c("Phylum", "Order", "Family", "Genus")
@@ -132,7 +132,6 @@ taxon_levels <- c("Phylum", "Order", "Family", "Genus")
 
 # Function to run ancombc2 for a given taxon level
 Get_table_ancombc2 <- function(taxon_level, phylodata) {
-  set.seed(123)
   output <- ancombc2(data = phylodata, tax_level = taxon_level,
                      fix_formula = "TIME*TREATMENT",
                      rand_formula = NULL,
@@ -343,7 +342,6 @@ All the results will be saved in a list in a single rds file.
 
 ```{r}
 plan(multisession, workers = 10) 
-set.seed(42)
 
 suppressWarnings(
 results <- future_map(formatted_combinations, function(comparison) {
