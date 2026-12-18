@@ -64,7 +64,7 @@ find_difference <- function(interest, control, significant_cols, condition_col, 
   
   sample_data(phylodata) <- metadata
   
-  set.seed(123)
+
   output = ancombc2(data = phylodata,
                     ...)
   
